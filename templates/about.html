@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Model Details · Credit Approval Engine{% endblock %}
+{% block content %}
+<div class="eyebrow">Model Details</div>
+<h1 class="page-title">Classification Model Comparison</h1>
+<p class="page-lead">
+  Four algorithms were trained and evaluated on an 80/20 train-test split.
+  The model with the highest F1-score was selected for deployment.
+</p>
+
+<div class="card">
+  {% for r in metrics.get('results', []) %}
+  <div class="model-row">
+    <div>
+      <div class="model-name {{ 'model-best' if r.model == metrics.get('best_model') }}">
+        {{ r.model }} {{ '★ Deployed' if r.model == metrics.get('best_model') }}
+      </div>
+      <div class="metric-tags">
+        <span>ACC {{ r.accuracy }}</span>
+        <span>PREC {{ r.precision }}</span>
+        <span>REC {{ r.recall }}</span>
+        <span>F1 {{ r.f1_score }}</span>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="form-section-title">Pipeline Overview</div>
+<div class="card" style="line-height:1.8; color:var(--ink-muted); font-size:14px;">
+  1. <strong style="color:var(--ink)">Data Preprocessing</strong> — missing values filled, duplicate rows removed.<br>
+  2. <strong style="color:var(--ink)">Feature Engineering</strong> — multi-class payment status converted to a binary approve/reject label; categorical fields label-encoded; numeric fields standardized.<br>
+  3. <strong style="color:var(--ink)">Model Training</strong> — Logistic Regression, Decision Tree, Random Forest, and XGBoost trained on an 80% training split.<br>
+  4. <strong style="color:var(--ink)">Evaluation</strong> — Accuracy, Precision, Recall, and F1-score computed on the held-out 20% test split.<br>
+  5. <strong style="color:var(--ink)">Deployment</strong> — the best model, scaler, and encoders are serialized with <code>pickle</code> and served through this Flask application.
+</div>
+{% endblock %}

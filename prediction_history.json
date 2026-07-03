@@ -1,0 +1,13 @@
+[
+  {
+    "timestamp": "2026-07-03 15:50:13",
+    "result": "Approved",
+    "confidence": 80.74,
+    "Gender": "M",
+    "Income_Type": "Student",
+    "Annual_Income": "200000",
+    "Age_Years": "18",
+    "Employment_Years": "2",
+    "Education_Type": "Secondary / secondary special"
+  }
+]

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Prediction History · Credit Approval Engine{% endblock %}
+{% block content %}
+<div class="eyebrow">Prediction History</div>
+<h1 class="page-title">Past Predictions</h1>
+<p class="page-lead">The most recent {{ records|length }} predictions made through this application.</p>
+
+{% if records %}
+<div class="card">
+  <table>
+    <tr>
+      <th>Time</th><th>Gender</th><th>Income Type</th><th>Annual Income</th>
+      <th>Age</th><th>Result</th><th>Confidence</th>
+    </tr>
+    {% for r in records %}
+    <tr>
+      <td>{{ r.timestamp }}</td>
+      <td>{{ r.Gender }}</td>
+      <td>{{ r.Income_Type }}</td>
+      <td>₹{{ r.Annual_Income }}</td>
+      <td>{{ r.Age_Years }}</td>
+      <td><span class="pill {{ 'approved' if r.result=='Approved' else 'rejected' }}">{{ r.result }}</span></td>
+      <td>{{ r.confidence }}%</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+<form method="POST" action="{{ url_for('clear_history') }}" style="margin-top:20px;">
+  <button type="submit" class="btn btn-ghost">Clear History</button>
+</form>
+{% else %}
+<div class="card empty-state">
+  No predictions yet. <a href="{{ url_for('predict') }}" style="color:var(--gold-soft);">Run your first prediction →</a>
+</div>
+{% endif %}
+{% endblock %}

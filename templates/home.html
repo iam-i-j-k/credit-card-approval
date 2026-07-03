@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · Credit Approval Engine{% endblock %}
+{% block content %}
+<div class="eyebrow">Home / Dashboard</div>
+<h1 class="page-title">Credit Card Approval<br>Prediction System</h1>
+<p class="page-lead">
+  Instantly evaluate credit card applications using a machine-learning model trained
+  on historical applicant data — income, employment history, credit behaviour, and
+  demographics — so your team spends time on the applications that need a human look.
+</p>
+
+<div class="grid grid-3" style="margin-bottom:32px;">
+  <div class="card card-stat">
+    <div class="stat-label">Active Model</div>
+    <div class="stat-value">{{ best_model }}</div>
+    <div class="stat-sub">Selected automatically by highest F1-score</div>
+  </div>
+  <div class="card card-stat">
+    <div class="stat-label">Test Accuracy</div>
+    <div class="stat-value">{{ (best_result.accuracy * 100) | round(1) if best_result else '—' }}%</div>
+    <div class="stat-sub">Evaluated on a held-out 20% test split</div>
+  </div>
+  <div class="card card-stat">
+    <div class="stat-label">F1-Score</div>
+    <div class="stat-value">{{ best_result.f1_score if best_result else '—' }}</div>
+    <div class="stat-sub">Balances precision & recall on approvals</div>
+  </div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <div class="form-section-title" style="margin-top:0;">Start a New Application</div>
+    <p style="color:var(--ink-muted); font-size:14px; line-height:1.6;">
+      Enter an applicant's financial and demographic details to get an instant
+      approve / reject prediction with a confidence score.
+    </p>
+    <a href="{{ url_for('predict') }}" class="btn">Run New Prediction →</a>
+  </div>
+  <div class="card">
+    <div class="form-section-title" style="margin-top:0;">Review Past Predictions</div>
+    <p style="color:var(--ink-muted); font-size:14px; line-height:1.6;">
+      Browse the last predictions made through this session, useful for
+      audit trails and compliance spot-checks.
+    </p>
+    <a href="{{ url_for('history') }}" class="btn btn-ghost">View History →</a>
+  </div>
+</div>
+{% endblock %}

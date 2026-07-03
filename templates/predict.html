@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}New Application · Credit Approval Engine{% endblock %}
+{% block content %}
+<div class="eyebrow">New Application</div>
+<h1 class="page-title">Applicant Details</h1>
+<p class="page-lead">Fill in the applicant's profile below. All fields are required unless marked optional.</p>
+
+{% if errors %}
+<div class="errors">
+  <strong>Please fix the following:</strong>
+  <ul>
+    {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<form method="POST" action="{{ url_for('predict') }}">
+
+  <div class="form-section-title">Personal Information</div>
+  <div class="form-grid">
+    <div class="field">
+      <label>Gender</label>
+      <select name="Gender">
+        {% for opt in options.Gender %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Gender')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Age (years)</label>
+      <input type="number" name="Age_Years" min="18" max="100" value="{{ form_data.get('Age_Years','') }}" placeholder="e.g. 32">
+    </div>
+    <div class="field">
+      <label>Family Status</label>
+      <select name="Family_Status">
+        {% for opt in options.Family_Status %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Family_Status')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Number of Children</label>
+      <input type="number" name="Children_Count" min="0" value="{{ form_data.get('Children_Count','0') }}">
+    </div>
+    <div class="field">
+      <label>Education Level</label>
+      <select name="Education_Type">
+        {% for opt in options.Education_Type %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Education_Type')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Housing Type</label>
+      <select name="Housing_Type">
+        {% for opt in options.Housing_Type %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Housing_Type')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-section-title">Financial & Employment Profile</div>
+  <div class="form-grid">
+    <div class="field">
+      <label>Annual Income (₹)</label>
+      <input type="number" name="Annual_Income" min="0" step="1000" value="{{ form_data.get('Annual_Income','') }}" placeholder="e.g. 480000">
+    </div>
+    <div class="field">
+      <label>Income Type</label>
+      <select name="Income_Type">
+        {% for opt in options.Income_Type %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Income_Type')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Occupation</label>
+      <select name="Occupation_Type">
+        {% for opt in options.Occupation_Type %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Occupation_Type')==opt }}>{{ opt }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Employment Duration (years)</label>
+      <input type="number" name="Employment_Years" min="0" value="{{ form_data.get('Employment_Years','0') }}">
+    </div>
+    <div class="field">
+      <label>Owns a Car?</label>
+      <select name="Own_Car">
+        {% for opt in options.Own_Car %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Own_Car')==opt }}>{{ 'Yes' if opt=='Y' else 'No' }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label>Owns Real Estate?</label>
+      <select name="Own_Realty">
+        {% for opt in options.Own_Realty %}
+        <option value="{{ opt }}" {{ 'selected' if form_data.get('Own_Realty')==opt }}>{{ 'Yes' if opt=='Y' else 'No' }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="form-section-title">Contact Flags <span style="color:var(--ink-muted); font-weight:400; font-size:12px;">(optional)</span></div>
+  <div class="form-grid">
+    <div class="field field-checkbox">
+      <input type="checkbox" name="Flag_Work_Phone" id="fwp" {{ 'checked' if form_data.get('Flag_Work_Phone') }}>
+      <label for="fwp" style="margin:0;">Has work phone on file</label>
+    </div>
+    <div class="field field-checkbox">
+      <input type="checkbox" name="Flag_Phone" id="fp" {{ 'checked' if form_data.get('Flag_Phone') }}>
+      <label for="fp" style="margin:0;">Has personal phone on file</label>
+    </div>
+    <div class="field field-checkbox">
+      <input type="checkbox" name="Flag_Email" id="fe" {{ 'checked' if form_data.get('Flag_Email') }}>
+      <label for="fe" style="margin:0;">Has email on file</label>
+    </div>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn">Generate Prediction →</button>
+    <a href="{{ url_for('home') }}" class="btn btn-ghost">Cancel</a>
+  </div>
+</form>
+{% endblock %}

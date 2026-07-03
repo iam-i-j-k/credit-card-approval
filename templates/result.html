@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Prediction Result · Credit Approval Engine{% endblock %}
+{% block content %}
+<div class="eyebrow">Prediction Result</div>
+<h1 class="page-title">Application Outcome</h1>
+
+<div class="result-hero {{ 'approved' if result=='Approved' else 'rejected' }}">
+  <div class="eyebrow" style="justify-content:center; display:flex;">Model Decision</div>
+  <div class="result-badge {{ 'approved' if result=='Approved' else 'rejected' }}">
+    {{ 'Credit Card Approved' if result == 'Approved' else 'Credit Card Rejected' }}
+  </div>
+  <div class="result-conf">Model confidence: {{ confidence }}%</div>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+  <div class="form-section-title" style="margin-top:0;">Applicant Summary</div>
+  <table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td>Gender</td><td>{{ entry.Gender }}</td></tr>
+    <tr><td>Age</td><td>{{ entry.Age_Years }}</td></tr>
+    <tr><td>Annual Income</td><td>₹{{ entry.Annual_Income }}</td></tr>
+    <tr><td>Income Type</td><td>{{ entry.Income_Type }}</td></tr>
+    <tr><td>Education</td><td>{{ entry.Education_Type }}</td></tr>
+    <tr><td>Employment Duration</td><td>{{ entry.Employment_Years }} years</td></tr>
+    <tr><td>Prediction Time</td><td>{{ entry.timestamp }}</td></tr>
+  </table>
+</div>
+
+<div class="form-actions">
+  <a href="{{ url_for('predict') }}" class="btn">Run Another Prediction →</a>
+  <a href="{{ url_for('history') }}" class="btn btn-ghost">View History</a>
+</div>
+{% endblock %}
